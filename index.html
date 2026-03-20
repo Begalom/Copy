@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VisionFM – E-Mail-Signatur</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #0e1117;
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .page-title {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #4ecdc4;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .page-subtitle {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 40px;
+  }
+
+  .signature-container {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 48px 52px;
+    max-width: 720px;
+    width: 100%;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .signature-container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00c9a7, #00b4d8, #4ecdc4);
+  }
+
+  .hint {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 13px;
+    color: #666;
+    letter-spacing: 0.5px;
+  }
+
+  .hint kbd {
+    background: #1a1f2e;
+    color: #4ecdc4;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    border: 1px solid #2a3040;
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #00c9a7, #00b4d8);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,201,167,0.3); }
+  .copy-btn:active { transform: translateY(0); }
+
+  .copy-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+  .btn-wrap { text-align: center; }
+
+  .success-msg {
+    display: none;
+    text-align: center;
+    margin-top: 12px;
+    font-size: 13px;
+    color: #4ecdc4;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<p class="page-title">E-Mail-Signatur</p>
+<p class="page-subtitle">VisionFM</p>
+
+<div class="signature-container" id="signatureBlock">
+
+<!-- ====== SIGNATURE START — copy everything inside this container ====== -->
+<table cellpadding="0" cellspacing="0" border="0" style="font-family: Arial, Helvetica, sans-serif; color: #1a1a2e; max-width: 600px;">
+  <tr>
+    <td style="padding-bottom: 20px;">
+      <span style="font-size: 15px; color: #333344; line-height: 1.5;">Mit freundlichen Grüßen</span>
+    </td>
+  </tr>
+  <tr>
+    <td style="padding-bottom: 18px;">
+      <table cellpadding="0" cellspacing="0" border="0" style="border-top: 3px solid #00c9a7; padding-top: 0;">
+        <tr><td style="height: 18px; border-top: 3px solid #00c9a7;" colspan="3"></td></tr>
+        <tr>
+          <!-- Logo -->
+          <td style="vertical-align: top; padding-right: 20px; width: 80px;">
+            <a href="https://visionfm-hamburg.de/" target="_blank" style="text-decoration: none;">
+              <img src="https://visionfm-hamburg.de/wp-content/uploads/2025/02/cropped-Logo-3-e1739998656498.png" 
+                   alt="VisionFM" 
+                   width="70" 
+                   style="display: block; border: 0; width: 70px; height: auto;"
+                   onerror="this.style.display='none'">
+            </a>
+          </td>
+
+          <!-- Divider -->
+          <td style="width: 2px; background: linear-gradient(180deg, #00c9a7, #00b4d8); border-radius: 1px;" width="2"></td>
+
+          <!-- Contact Info -->
+          <td style="vertical-align: top; padding-left: 20px;">
+            <table cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="font-size: 18px; font-weight: 700; color: #111827; line-height: 1.2; padding-bottom: 2px; font-family: Arial, Helvetica, sans-serif;">
+                  Swjatoslav Rudi
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 12px; font-weight: 600; color: #00b4d8; text-transform: uppercase; letter-spacing: 1.5px; padding-bottom: 12px; font-family: Arial, Helvetica, sans-serif;">
+                  Geschäftsführer
+                </td>
+              </tr>
+              <tr>
+                <td style="font-size: 13px; color: #4a5568; line-height: 1.8; font-family: Arial, Helvetica, sans-serif;">
+                  <!-- Phone -->
+                  <span style="color: #00c9a7; font-weight: 700;">T</span>&nbsp;&nbsp;
+                  <a href="tel:+491627138713" style="color: #4a5568; text-decoration: none;">+49 162 713 87 13</a><br>
+
+                  <!-- Email -->
+                  <span style="color: #00c9a7; font-weight: 700;">E</span>&nbsp;&nbsp;
+                  <a href="mailto:sr@VisionFM-Hamburg.de" style="color: #4a5568; text-decoration: none;">sr@VisionFM-Hamburg.de</a><br>
+
+                  <!-- Info Email -->
+                  <span style="color: #00c9a7; font-weight: 700;">E</span>&nbsp;&nbsp;
+                  <a href="mailto:Info@VisionFM-Hamburg.de" style="color: #4a5568; text-decoration: none;">Info@VisionFM-Hamburg.de</a><br>
+
+                  <!-- Website -->
+                  <span style="color: #00c9a7; font-weight: 700;">W</span>&nbsp;&nbsp;
+                  <a href="https://visionfm-hamburg.de/" style="color: #00b4d8; text-decoration: none; font-weight: 500;">visionfm-hamburg.de</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <!-- Address bar -->
+  <tr>
+    <td style="padding-top: 14px; border-top: 1px solid #e5e7eb;">
+      <table cellpadding="0" cellspacing="0" border="0" width="100%">
+        <tr>
+          <td style="font-size: 12px; color: #9ca3af; font-family: Arial, Helvetica, sans-serif; line-height: 1.6;">
+            <strong style="color: #6b7280;">VisionFM</strong>&nbsp;&nbsp;·&nbsp;&nbsp;Kirschenweg 16&nbsp;&nbsp;·&nbsp;&nbsp;21465 Reinbek
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <!-- Disclaimer -->
+  <tr>
+    <td style="padding-top: 16px;">
+      <p style="font-size: 10px; color: #b0b0b0; line-height: 1.5; font-family: Arial, Helvetica, sans-serif; margin: 0;">
+        Diese E-Mail enthält vertrauliche Informationen. Sollten Sie nicht der beabsichtigte Empfänger sein, informieren Sie bitte umgehend den Absender und löschen Sie diese Nachricht.
+      </p>
+    </td>
+  </tr>
+</table>
+<!-- ====== SIGNATURE END ====== -->
+
+</div>
+
+<div class="btn-wrap">
+  <button class="copy-btn" onclick="copySignature()">
+    <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+    Signatur kopieren
+  </button>
+  <p class="success-msg" id="successMsg">Signatur in die Zwischenablage kopiert!</p>
+</div>
+
+<p class="hint">Öffne diese Datei im Browser → klicke <kbd>Signatur kopieren</kbd> → füge sie in dein E-Mail-Programm ein</p>
+
+<script>
+function copySignature() {
+  const sig = document.getElementById('signatureBlock');
+  const range = document.createRange();
+  range.selectNodeContents(sig);
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+
+  // Copy as rich text (HTML)
+  try {
+    // Modern clipboard API with HTML
+    const html = sig.innerHTML;
+    const text = sig.innerText;
+    const blob = new Blob([html], { type: 'text/html' });
+    const textBlob = new Blob([text], { type: 'text/plain' });
+    const item = new ClipboardItem({
+      'text/html': blob,
+      'text/plain': textBlob
+    });
+    navigator.clipboard.write([item]).then(() => {
+      showSuccess();
+    }).catch(() => {
+      // Fallback
+      document.execCommand('copy');
+      showSuccess();
+    });
+  } catch(e) {
+    document.execCommand('copy');
+    showSuccess();
+  }
+
+  sel.removeAllRanges();
+}
+
+function showSuccess() {
+  const msg = document.getElementById('successMsg');
+  msg.style.display = 'block';
+  setTimeout(() => { msg.style.display = 'none'; }, 3000);
+}
+</script>
+
+</body>
+</html>
